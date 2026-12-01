@@ -1,0 +1,14 @@
+{
+  "name": "mindsintheloop",
+  "short_name": "mindsintheloop",
+  "description": "AI engineers for government and enterprise teams in the Middle East.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F5FAFF",
+  "theme_color": "#1E9BF0",
+  "icons": [
+    { "src": "/logo-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/logo-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}

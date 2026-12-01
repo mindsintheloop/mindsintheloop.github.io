@@ -1,0 +1,90 @@
+# Preview deployment of the site on microk8s at https://home.mindsintheloop.dev
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: mindsintheloop-site
+  namespace: mindsintheloop
+  labels: { app: mindsintheloop-site }
+spec:
+  replicas: 1
+  selector:
+    matchLabels: { app: mindsintheloop-site }
+  template:
+    metadata:
+      labels: { app: mindsintheloop-site }
+    spec:
+      securityContext:
+        runAsNonRoot: true
+      containers:
+        - name: web
+          image: localhost:32000/mindsintheloop-site:preview-202612011305
+          ports:
+            - containerPort: 8080
+          readinessProbe:
+            httpGet: { path: /healthz, port: 8080 }
+            periodSeconds: 10
+          livenessProbe:
+            httpGet: { path: /healthz, port: 8080 }
+            periodSeconds: 30
+          resources:
+            requests: { cpu: 10m, memory: 16Mi }
+            limits: { cpu: 200m, memory: 64Mi }
+          securityContext:
+            allowPrivilegeEscalation: false
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: mindsintheloop-site
+  namespace: mindsintheloop
+spec:
+  selector: { app: mindsintheloop-site }
+  ports:
+    - port: 80
+      targetPort: 8080
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: redirect-https
+  namespace: mindsintheloop
+spec:
+  redirectScheme:
+    scheme: https
+    permanent: true
+---
+# Keep the preview host out of search indexes so it doesn't compete with mindsintheloop.dev
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: noindex
+  namespace: mindsintheloop
+spec:
+  headers:
+    customResponseHeaders:
+      X-Robots-Tag: "noindex, nofollow"
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: mindsintheloop-site
+  namespace: mindsintheloop
+  annotations:
+    cert-manager.io/cluster-issuer: letsencrypt-prod
+    traefik.ingress.kubernetes.io/router.middlewares: mindsintheloop-redirect-https@kubernetescrd,mindsintheloop-noindex@kubernetescrd
+spec:
+  ingressClassName: traefik
+  rules:
+    - host: home.mindsintheloop.dev
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: mindsintheloop-site
+                port:
+                  number: 80
+  tls:
+    - hosts: [home.mindsintheloop.dev]
+      secretName: home-mindsintheloop-dev-tls

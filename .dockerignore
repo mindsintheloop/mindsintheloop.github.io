@@ -1,0 +1,6 @@
+node_modules
+dist
+dist-ssr
+sample.html
+.git
+deploy/k8s

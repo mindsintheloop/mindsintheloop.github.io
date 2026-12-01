@@ -1,0 +1,42 @@
+# mindsintheloop
+
+> mindsintheloop (mindsintheloop.dev) provides senior AI and software engineers to government entities and private-sector organisations worldwide — across North America, Europe, the Middle East, Africa and Asia-Pacific. Engineers are remote-first and overlap with each client's working hours. Our engineers work embedded with a client's team and hiring managers, or deliver a scoped outcome independently, taking AI ideas from concept to production. The name means "humans in the loop": people stay accountable for how AI is designed, reviewed and operated.
+
+## What we offer
+
+- Engineers only: every engagement is staffed by hands-on AI and software engineers; no account-management layers.
+- Embedded mode: engineers join client squads, use client tools and processes, and help the client's hiring team define roles, assess candidates and onboard new hires.
+- Independent mode: an engineer or small squad owns a scoped outcome end-to-end (architecture, build, testing, deployment) with weekly demos.
+- Build-then-transfer: we ship the first version, then transfer the system and knowledge to the client's own engineers.
+
+## Capabilities
+
+- Model Context Protocol (MCP): designing, building and securing MCP servers and clients that give AI assistants governed access to internal systems, data and tools.
+- LLM fine-tuning and customisation: domain adaptation, multilingual and dialect tuning, dataset curation, evaluation and distillation into smaller privately hosted models.
+- Application modernisation: re-platforming legacy systems, decomposing monoliths, API-first design and cloud-native migration, making systems AI-ready.
+- AI product engineering: copilots, intelligent search, document understanding and AI workflows inside products.
+- Agentic automation with human checkpoints.
+- Knowledge and retrieval systems grounded in organisational documents, with citations and access controls.
+- Multilingual language AI: text and voice experiences across languages, scripts and dialects, including right-to-left languages.
+- Evaluation, safety and governance: quality gates, red-teaming, guardrails and audit-ready records.
+- Sovereign and private deployment: in-country cloud, on-premises and private cloud, open-weight models.
+- AI platform and LLMOps: pipelines, observability, cost control and release processes.
+
+## How we deliver (idea to production)
+
+1. Frame — define the problem, users, value and data.
+2. Prove — working prototype on real or representative data within weeks.
+3. Harden — evaluations, security review, integration and human checkpoints.
+4. Launch — deploy to cloud, in-country or on-premises environments with monitoring.
+5. Sustain — measure, improve and hand over to the owning team.
+
+## Who we serve
+
+- Government and public sector: ministries, authorities and government-owned entities (citizen assistants, policy and document intelligence, sovereign deployment, platform modernisation, knowledge transfer to in-house teams).
+- Private sector: banking and financial services, energy and utilities, telecommunications, healthcare, aviation and logistics, real estate and infrastructure, education, retail, and scale-ups.
+
+## Contact
+
+- Website: https://mindsintheloop.dev/
+- Email: hello@mindsintheloop.dev
+- Regions served: worldwide (remote-first)
